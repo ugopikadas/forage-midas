@@ -46,3 +46,31 @@ Pinned dependencies added to `pom.xml`:
 Notes:
 - Maven was not found in the environment when running the verification command. Install Maven to run the build.
 - H2 is configured as an in-memory DB for local dev in `src/main/resources/application.yml`.
+
+## Speed tips for development
+
+Initial Maven runs download dependencies and can be slow. Use these tips to speed up iteration:
+
+- Run Maven in parallel and skip tests during fast iteration:
+
+```powershell
+# use one thread per CPU core and skip tests
+.\mvnw.cmd -T 1C -DskipTests package
+```
+
+- Use offline mode once dependencies are cached:
+
+```powershell
+.\mvnw.cmd -o package
+```
+
+- Add a `settings.xml` with a nearby mirror or your company Nexus/Artifactory. A recommended file is included at `.m2-settings/settings.xml` — copy it to your user `.m2`:
+
+```powershell
+# copy recommended settings to your user Maven dir
+md "$env:USERPROFILE\.m2" -ErrorAction SilentlyContinue
+Copy-Item -Path .\.m2-settings\settings.xml -Destination "$env:USERPROFILE\.m2\settings.xml" -Force
+```
+
+- Exclude your project and `%USERPROFILE%\.m2` from Windows Defender/antivirus scanning to reduce IO overhead if your policy allows.
+I had
