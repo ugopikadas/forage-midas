@@ -1,0 +1,21 @@
+# Maven target
+/target/
+
+# IDE files
+/.idea/
+*.iml
+
+# Logs
+*.log
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Eclipse/IntelliJ
+/.classpath
+/.project
+/.settings/
+
+# Temporary
+*.tmp
